@@ -121,11 +121,16 @@ USE_TZ = True
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
-RAZORPAY_KEY_ID = "rzp_test_SmOOjWMLr4QqbA"
-RAZORPAY_KEY_SECRET = "4CERvP77GVXxFMdJBTX0Ida9"
 
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'menu'
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'FFC/media')
+
+SECRET_KEY = os.environ.get('SECRET_KEY', 'dev-only-insecure-key')
+DEBUG = os.environ.get('DEBUG', 'False') == 'True'
+ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+
+RAZORPAY_KEY_ID = os.environ.get('RAZORPAY_KEY_ID', '')
+RAZORPAY_KEY_SECRET = os.environ.get('RAZORPAY_KEY_SECRET', '')
